@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-02
+
+### Security
+- Fixed [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) in minimatch (vulnerable >=7.0.0 <11.0.1), which reached the build through vite-plugin-pwa > workbox-build > glob. An npm `overrides` entry now pins glob's minimatch to ^11.0.1 (resolves to 11.0.10). Build-time tooling only; nothing in the shipped app changed.
+- Raised the dev tooling floor to vite ^7.3.8 and vite-plugin-pwa ^1.3.0, and regenerated `package-lock.json`.
+
 ## [1.3.0] - 2026-11-27
 
 ### Added
@@ -55,7 +61,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - In-app feedback menu that opens pre-filled GitHub issues, plus bug report and feature request issue templates.
 - GitHub Actions deployment to GitHub Pages.
 
-[Unreleased]: https://github.com/lance6x5/orbit-sim/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/lance6x5/orbit-sim/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/lance6x5/orbit-sim/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/lance6x5/orbit-sim/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/lance6x5/orbit-sim/compare/v1.2.0...v1.2.1
 [1.1.0]: https://github.com/lance6x5/orbit-sim/compare/v1.0.0...v1.1.0
