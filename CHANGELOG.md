@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-02
+
+### Fixed
+- Offline support: the service worker precaches the app again (index.html, scripts and styles). In the previous release the minimatch override paired minimatch 11 with glob 11, which cannot use minimatch 11's new matcher API, so workbox's precache patterns matched nothing and only the icons and manifest were cached.
+
+### Security
+- [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (minimatch >=7.0.0 <11.0.1) is now fixed by overriding workbox-build's glob to ^14.0.7 (glob 14.0.7, which uses minimatch 11.0.10 natively) instead of forcing minimatch alone. This also fixes [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) (glob 9.0.0 to 13.0.6). `npm audit` reports 0 vulnerabilities. Build tooling only.
+
 ## [1.3.1] - 2026-12-02
 
 ### Security
@@ -61,7 +69,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - In-app feedback menu that opens pre-filled GitHub issues, plus bug report and feature request issue templates.
 - GitHub Actions deployment to GitHub Pages.
 
-[Unreleased]: https://github.com/lance6x5/orbit-sim/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/lance6x5/orbit-sim/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/lance6x5/orbit-sim/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/lance6x5/orbit-sim/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/lance6x5/orbit-sim/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/lance6x5/orbit-sim/compare/v1.2.0...v1.2.1
